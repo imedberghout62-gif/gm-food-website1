@@ -1,69 +1,128 @@
-import Image from "next/image";
+import Link from 'next/link';
 
-export default function Home() {
+export default function HomePage() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <div className="flex flex-col min-h-screen">
+      {/* HERO SECTION */}
+      <section className="relative bg-[var(--ink)] text-[var(--cream)] py-24 sm:py-32">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6 text-center">
+          <span className="text-[var(--terracotta)] text-sm uppercase tracking-[3px] font-medium mb-4 block">
+            EURL GM FOOD — Algerian Food Exporter
+          </span>
+          <h1 className="text-[clamp(2.5rem,6vw,4rem)] font-medium text-white mb-6 leading-tight">
+            Premium Agricultural Staples <br className="hidden sm:inline" /> Sourced from Algerian Soil
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+          <p className="text-[var(--muted-dk)] text-lg sm:text-xl max-w-2xl mx-auto mb-10 leading-relaxed">
+            Direct B2B supply of certified Deglet Nour dates, extra virgin olive oil, and premium semolina couscous to global markets.
           </p>
+          <div className="flex flex-col sm:flex-row items-center justify-center gap-4">
+            <Link href="/contact" className="btn-flat btn-primary w-full sm:w-auto">
+              Request Export Quote
+            </Link>
+            <Link href="/products" className="btn-flat border border-white text-white hover:bg-white hover:text-black transition-colors w-full sm:w-auto">
+              View all products
+            </Link>
+          </div>
         </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
+      </section>
+
+      {/* FEATURED PRODUCTS SHOWCASE */}
+      <section className="py-[80px] bg-white">
+        <div className="max-w-[1200px] mx-auto px-4 sm:px-6">
+          <div className="text-center mb-16">
+            <h2 className="text-3xl font-medium text-[var(--ink)] mb-4">Our Core Export Range</h2>
+            <p className="text-[var(--muted)] max-w-xl mx-auto">
+              Sourced with care, packed to international standard, and shipped worldwide. Click any category to explore related products.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+            {/* Dates */}
+            <Link 
+              href="/products?category=dates"
+              className="group bg-[var(--cream-bg)] rounded-lg overflow-hidden border border-[var(--line)] flex flex-col hover:border-[var(--terracotta)] transition-colors"
+            >
+              <div className="h-64 overflow-hidden">
+                <img 
+                  src="/dates.jpg" 
+                  alt="Deglet Nour Dates" 
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+              <div className="p-6 flex-grow flex flex-col justify-between">
+                <div>
+                  <span className="text-[var(--terracotta)] text-xs uppercase tracking-wider font-medium">Dates</span>
+                  <h3 className="text-xl font-medium text-[var(--ink)] mt-1 mb-2 group-hover:text-[var(--terracotta)] transition-colors">
+                    Deglet Nour Dates
+                  </h3>
+                  <p className="text-[var(--muted)] text-sm mb-4">
+                    Authentic Algerian amber dates on branches, highly prized for soft texture and rich honeyed taste.
+                  </p>
+                </div>
+                <span className="text-sm font-medium text-[var(--ink)] group-hover:text-[var(--terracotta)] transition-colors flex items-center gap-1">
+                  View Specifications →
+                </span>
+              </div>
+            </Link>
+
+            {/* Olive Oil */}
+            <Link 
+              href="/products?category=olive-oil"
+              className="group bg-[var(--cream-bg)] rounded-lg overflow-hidden border border-[var(--line)] flex flex-col hover:border-[var(--terracotta)] transition-colors"
+            >
+              <div className="h-64 overflow-hidden">
+                <img 
+                  src="/oliveoil.jpg" 
+                  alt="Extra Virgin Olive Oil" 
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+              <div className="p-6 flex-grow flex flex-col justify-between">
+                <div>
+                  <span className="text-[var(--terracotta)] text-xs uppercase tracking-wider font-medium">Oils</span>
+                  <h3 className="text-xl font-medium text-[var(--ink)] mt-1 mb-2 group-hover:text-[var(--terracotta)] transition-colors">
+                    Extra Virgin Olive Oil
+                  </h3>
+                  <p className="text-[var(--muted)] text-sm mb-4">
+                    First cold-pressed from traditional Mediterranean groves, offering rich fruitiness and low acidity.
+                  </p>
+                </div>
+                <span className="text-sm font-medium text-[var(--ink)] group-hover:text-[var(--terracotta)] transition-colors flex items-center gap-1">
+                  View Specifications →
+                </span>
+              </div>
+            </Link>
+
+            {/* Couscous & Grains */}
+            <Link 
+              href="/products?category=grains"
+              className="group bg-[var(--cream-bg)] rounded-lg overflow-hidden border border-[var(--line)] flex flex-col hover:border-[var(--terracotta)] transition-colors"
+            >
+              <div className="h-64 overflow-hidden">
+                <img 
+                  src="/couscous.jpg" 
+                  alt="Traditional Couscous" 
+                  className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+                />
+              </div>
+              <div className="p-6 flex-grow flex flex-col justify-between">
+                <div>
+                  <span className="text-[var(--terracotta)] text-xs uppercase tracking-wider font-medium">Staples</span>
+                  <h3 className="text-xl font-medium text-[var(--ink)] mt-1 mb-2 group-hover:text-[var(--terracotta)] transition-colors">
+                    Traditional Couscous
+                  </h3>
+                  <p className="text-[var(--muted)] text-sm mb-4">
+                    Rolled hard-durum wheat semolina available in fine, medium, and large/pearl grain sizes.
+                  </p>
+                </div>
+                <span className="text-sm font-medium text-[var(--ink)] group-hover:text-[var(--terracotta)] transition-colors flex items-center gap-1">
+                  View Specifications →
+                </span>
+              </div>
+            </Link>
+          </div>
         </div>
-      </main>
+      </section>
     </div>
   );
 }
